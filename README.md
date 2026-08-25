@@ -21,7 +21,7 @@ iPhone 17의 홈 화면에 설치해 사용하는 개인용 쿠폰 관리 웹앱
 권장 백업 경로:
 
 ```text
-나의 iPhone/iphone/siri-lab/gitf manager
+나의 iPhone/iphone/siri-lab/gift-manager
 ```
 
 iOS 보안 정책상 PWA가 `파일` 앱의 폴더를 자동 생성할 수 없습니다. 첫 백업의 공유 화면에서 위 폴더를 직접 만들고 선택합니다. 이후에도 백업할 때 같은 폴더를 선택합니다.
