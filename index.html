@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="기프티매니저">
+  <meta name="description" content="모바일 쿠폰의 금액과 만료일을 안전하게 관리하세요.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/app-icon-180.png">
+  <title>기프티매니저</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="showcase">
+    <aside class="prototype-note" aria-label="프로토타입 안내">
+      <div class="eyebrow"><span></span> PRIVATE COUPON WALLET</div>
+      <h1>기프티매니저</h1>
+      <p>쓸 수 있을 때, 잊지 않도록.<br>보유한 쿠폰의 가치와 남은 시간을 한눈에 관리하세요.</p>
+      <div class="note-card">
+        <strong>기기 안에 저장하고 파일로 백업</strong>
+        <span>쿠폰 이미지는 외부 서버로 전송하지 않습니다. 설정에서 암호화 백업 파일을 보관하세요.</span>
+      </div>
+      <button class="theme-button" id="themeButton" type="button" aria-label="테마 변경">
+        <span class="theme-icon">☾</span><span>다크 모드로 보기</span>
+      </button>
+    </aside>
+
+    <section class="phone-shell" aria-label="기프티매니저 앱 미리보기">
+      <div class="dynamic-island"></div>
+      <div class="app" id="app">
+        <header class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="status-icons"><span>▮▮▮</span><span>⌁</span><span class="battery"></span></div>
+        </header>
+
+        <section class="screen active" data-screen="home">
+          <div class="scroll-content home-content">
+            <header class="top-header">
+              <div>
+                <p class="date-label">8월 25일 화요일</p>
+                <h2>좋은 오후예요 <span aria-hidden="true">👋</span></h2>
+              </div>
+              <button class="icon-button notification-button" type="button" data-toast="새로운 알림이 없어요">
+                <span>♧</span><i></i>
+              </button>
+            </header>
+
+            <section class="hero-summary">
+              <div class="hero-topline"><span>사용 가능한 금액</span><span class="privacy-dot">안전하게 보관 중</span></div>
+              <strong><span id="totalValue">0</span><span>원</span></strong>
+              <div class="summary-grid">
+                <div><small>보유 쿠폰</small><b><span id="totalCount">0</span><em>개</em></b></div>
+                <div><small>이번 주 만료</small><b class="danger-text"><span id="weekCount">0</span><em>개</em></b></div>
+              </div>
+              <div class="hero-orb"></div>
+            </section>
+
+            <section class="section-block urgent-section">
+              <div class="section-title-row">
+                <div>
+                  <div class="title-with-dot"><i></i><h3>곧 만료돼요</h3></div>
+                  <p>놓치기 전에 사용해 보세요</p>
+                </div>
+                <button type="button" data-nav="coupons" data-filter="available">전체보기 <span>›</span></button>
+              </div>
+
+              <div id="urgentList"></div>
+            </section>
+
+            <section class="section-block quick-section">
+              <div class="section-title-row"><div><h3>한눈에 보기</h3><p>쿠폰 상태를 빠르게 확인하세요</p></div></div>
+              <div class="quick-grid">
+                <button type="button" data-nav="coupons" data-filter="all"><span class="quick-icon blue">▰</span><b id="quickAll">0</b><small>전체 쿠폰</small></button>
+                <button type="button" data-nav="coupons" data-filter="available"><span class="quick-icon green">✓</span><b id="quickAvailable">0</b><small>사용 가능</small></button>
+                <button type="button" data-nav="coupons" data-filter="used"><span class="quick-icon gray">↗</span><b id="quickUsed">0</b><small>사용 완료</small></button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="coupons">
+          <div class="scroll-content coupons-content">
+            <header class="page-header"><div><p class="date-label">MY WALLET</p><h2>쿠폰함 <span id="walletHeaderCount">0</span></h2></div><button class="icon-button" id="searchOpen" type="button" aria-label="검색">⌕</button></header>
+            <div class="search-wrap" id="searchWrap"><span>⌕</span><input id="couponSearch" type="search" placeholder="브랜드 또는 상품명 검색"><button id="searchClose" type="button">취소</button></div>
+            <div class="filter-scroll" role="tablist">
+              <button class="filter-chip active" type="button" data-filter="all">전체</button>
+              <button class="filter-chip" type="button" data-filter="available">사용 가능</button>
+              <button class="filter-chip" type="button" data-filter="used">사용 완료</button>
+              <button class="filter-chip" type="button" data-filter="expired">만료</button>
+            </div>
+            <div class="sort-row"><span id="listCount">0개의 쿠폰</span><button id="sortButton" type="button">만료일 순 <span>⌄</span></button></div>
+            <div class="coupon-list" id="couponList">
+              <div class="empty-state show" id="emptyState"><span>＋</span><h3>첫 쿠폰을 등록해 보세요</h3><p>아래 파란색 + 버튼을 누르면 시작할 수 있어요.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="settings">
+          <div class="scroll-content settings-content">
+            <header class="page-header"><div><p class="date-label">PREFERENCES</p><h2>설정</h2></div></header>
+            <section class="settings-card profile-card"><div class="app-logo">G</div><div><h3>기프티매니저</h3><p>소중한 쿠폰, 잊지 않게</p></div><span>›</span></section>
+            <p class="settings-label">알림</p>
+            <section class="settings-card settings-list">
+              <div><span class="setting-symbol red">♧</span><div><h3>만료 알림</h3><p>쿠폰 만료 전에 알려드려요</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="notification-days"><button class="selected" type="button">30일 전</button><button class="selected" type="button">14일 전</button><button class="selected" type="button">7일 전</button><button type="button">1일 전</button></div>
+            </section>
+            <p class="settings-label">화면</p>
+            <section class="settings-card settings-list"><div><span class="setting-symbol blue">☾</span><div><h3>다크 모드</h3><p>눈이 편안한 화면으로 전환</p></div><label class="switch"><input id="inAppTheme" type="checkbox"><span></span></label></div></section>
+            <p class="settings-label">쿠폰 관리</p>
+            <section class="settings-card menu-list"><button type="button" data-nav="coupons" data-filter="used"><span class="setting-symbol green">✓</span><div><h3>사용 완료 쿠폰</h3><p id="usedSettingCount">0개</p></div><b>›</b></button><button type="button" data-nav="coupons" data-filter="expired"><span class="setting-symbol gray">♲</span><div><h3>만료된 쿠폰</h3><p>지난 쿠폰 모아보기</p></div><b>›</b></button></section>
+            <p class="settings-label">데이터 보호</p>
+            <section class="settings-card menu-list backup-list">
+              <button type="button" id="backupExport"><span class="setting-symbol blue">⇩</span><div><h3>암호화 백업 만들기</h3><p>나의 iPhone/iphone/siri-lab/gitf manager에 저장</p></div><b>›</b></button>
+              <button type="button" id="backupImport"><span class="setting-symbol green">⇧</span><div><h3>백업에서 복원</h3><p>저장해 둔 .giftibackup 파일 선택</p></div><b>›</b></button>
+            </section>
+            <input id="backupFile" type="file" accept=".giftibackup,application/json" hidden>
+            <p class="backup-warning">Safari 웹사이트 데이터를 삭제하기 전에 반드시 백업 파일을 만들어 주세요.</p>
+            <p class="version">기프티매니저 1.0.0 · PWA</p>
+          </div>
+        </section>
+
+        <nav class="tab-bar" aria-label="메인 메뉴">
+          <button class="active" type="button" data-nav="home"><span>⌂</span><small>홈</small></button>
+          <button type="button" data-nav="coupons"><span>▱</span><small>쿠폰함</small></button>
+          <div class="fab-space"></div>
+          <button type="button" data-nav="settings"><span>⚙</span><small>설정</small></button>
+          <button type="button" data-toast="프로필 기능은 다음 단계에서 연결됩니다"><span>♙</span><small>내 정보</small></button>
+        </nav>
+        <button class="fab" id="addCoupon" type="button" aria-label="쿠폰 등록"><span>＋</span></button>
+
+        <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+          <div class="detail-scroll">
+            <header class="detail-header"><button id="detailBack" type="button">‹</button><h2>쿠폰 상세</h2><button id="deleteCoupon" type="button" aria-label="쿠폰 삭제">삭제</button></header>
+            <div class="detail-coupon-image" id="detailImage">
+              <div class="detail-brand" id="detailBrandMark">G</div><p id="detailImageBrand">BRAND</p><h3 id="detailImageProduct">쿠폰</h3><div class="fake-barcode">|||| | ||| || |||| | |||</div><small id="detailImageNumber">-</small>
+            </div>
+            <section class="detail-highlight"><div><small>쿠폰 금액</small><strong id="detailValue">0원</strong></div><div><small>남은 기간</small><strong class="danger-text" id="detailDday">-</strong></div></section>
+            <section class="detail-fields"><div><small>브랜드</small><strong id="detailBrand">-</strong></div><div><small>상품명</small><strong id="detailProduct">-</strong></div><div><small>유효기간</small><strong id="detailExpire">-</strong></div><div><small>쿠폰 번호</small><strong><span id="detailNumber">-</span> <button type="button" id="copyCouponNumber">복사</button></strong></div></section>
+            <button class="use-button" id="useCoupon" type="button">사용 완료로 표시</button>
+            <p class="detail-hint">사용 완료 후에도 쿠폰함에서 다시 확인할 수 있어요.</p>
+          </div>
+        </div>
+
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        <section class="bottom-sheet" id="addSheet" aria-hidden="true">
+          <div class="grabber"></div><div class="sheet-title"><div><h2>쿠폰 등록</h2><p>이미지를 선택하면 자동으로 읽어드려요</p></div><button id="sheetClose" type="button">×</button></div>
+          <button class="add-option primary-option" id="selectPhoto" type="button"><span>▧</span><div><strong>사진 앨범에서 선택</strong><small>저장된 쿠폰 이미지를 불러와요</small></div><b>›</b></button>
+          <button class="add-option" id="takePhoto" type="button"><span>◎</span><div><strong>카메라로 촬영</strong><small>쿠폰을 화면에 맞춰 촬영해요</small></div><b>›</b></button>
+          <input id="photoInput" type="file" accept="image/*" hidden>
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+          <div class="drop-zone" id="dropZone"><span>⇩</span><p>이미지를 여기로 드래그 앤 드롭</p><small>JPG, PNG, HEIC</small></div>
+        </section>
+
+        <section class="ocr-overlay" id="ocrOverlay" aria-hidden="true">
+          <header class="detail-header"><button id="ocrBack" type="button">‹</button><h2>정보 확인</h2><span></span></header>
+          <div class="ocr-content">
+            <div class="scan-preview" id="scanPreview"><div class="scan-line"></div><span>G</span><strong>COUPON IMAGE</strong><small id="ocrStatus">이미지를 분석하고 있어요</small></div>
+            <div class="ocr-badge" id="ocrBadge">OCR 분석 준비</div>
+            <p>자동으로 찾은 정보가 맞는지 확인해 주세요.</p>
+            <label>브랜드명<input id="couponBrand" autocomplete="organization" placeholder="예: 스타벅스"></label><label>상품명<input id="couponProduct" placeholder="예: 아이스 아메리카노 T"></label>
+            <div class="field-row"><label>금액<input id="couponValue" inputmode="numeric" placeholder="5500"></label><label>유효기간<input id="couponExpire" type="date"></label></div>
+            <label>쿠폰 번호<input id="couponNumber" inputmode="numeric" placeholder="숫자 또는 문자"></label>
+            <button class="save-button" id="saveCoupon" type="button">쿠폰 저장하기</button>
+          </div>
+        </section>
+
+        <div class="sort-popover" id="sortPopover"><button type="button" data-sort="만료일 순">✓ 만료일 순</button><button type="button" data-sort="금액 순">금액 순</button><button type="button" data-sort="등록일 순">등록일 순</button></div>
+        <div class="toast" id="toast">쿠폰 번호를 복사했어요</div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
