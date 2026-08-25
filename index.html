@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="기프티매니저">
   <meta name="description" content="모바일 쿠폰의 금액과 만료일을 안전하게 관리하세요.">
   <link rel="manifest" href="manifest.webmanifest">
@@ -32,19 +32,13 @@
     </aside>
 
     <section class="phone-shell" aria-label="기프티매니저 앱 미리보기">
-      <div class="dynamic-island"></div>
       <div class="app" id="app">
-        <header class="status-bar" aria-hidden="true">
-          <span>9:41</span>
-          <div class="status-icons"><span>▮▮▮</span><span>⌁</span><span class="battery"></span></div>
-        </header>
-
         <section class="screen active" data-screen="home">
           <div class="scroll-content home-content">
             <header class="top-header">
               <div>
                 <p class="date-label">8월 25일 화요일</p>
-                <h2>좋은 오후예요 <span aria-hidden="true">👋</span></h2>
+                <h2 id="greeting">오늘도 알뜰하게 가보자! <span aria-hidden="true">👋</span></h2>
               </div>
               <button class="icon-button notification-button" type="button" data-toast="새로운 알림이 없어요">
                 <span>♧</span><i></i>
@@ -87,7 +81,7 @@
         <section class="screen" data-screen="coupons">
           <div class="scroll-content coupons-content">
             <header class="page-header"><div><p class="date-label">MY WALLET</p><h2>쿠폰함 <span id="walletHeaderCount">0</span></h2></div><button class="icon-button" id="searchOpen" type="button" aria-label="검색">⌕</button></header>
-            <div class="search-wrap" id="searchWrap"><span>⌕</span><input id="couponSearch" type="search" placeholder="브랜드 또는 상품명 검색"><button id="searchClose" type="button">취소</button></div>
+            <div class="search-wrap" id="searchWrap"><span>⌕</span><input id="couponSearch" type="search" placeholder="브랜드 또는 상품설명 검색"><button id="searchClose" type="button">취소</button></div>
             <div class="filter-scroll" role="tablist">
               <button class="filter-chip active" type="button" data-filter="all">전체</button>
               <button class="filter-chip" type="button" data-filter="available">사용 가능</button>
@@ -141,7 +135,7 @@
               <div class="detail-brand" id="detailBrandMark">G</div><p id="detailImageBrand">BRAND</p><h3 id="detailImageProduct">쿠폰</h3><div class="fake-barcode">|||| | ||| || |||| | |||</div><small id="detailImageNumber">-</small>
             </div>
             <section class="detail-highlight"><div><small>쿠폰 금액</small><strong id="detailValue">0원</strong></div><div><small>남은 기간</small><strong class="danger-text" id="detailDday">-</strong></div></section>
-            <section class="detail-fields"><div><small>브랜드</small><strong id="detailBrand">-</strong></div><div><small>상품명</small><strong id="detailProduct">-</strong></div><div><small>유효기간</small><strong id="detailExpire">-</strong></div><div><small>쿠폰 번호</small><strong><span id="detailNumber">-</span> <button type="button" id="copyCouponNumber">복사</button></strong></div></section>
+            <section class="detail-fields"><div><small>브랜드</small><strong id="detailBrand">-</strong></div><div><small>상품설명</small><strong id="detailDescription">-</strong></div><div><small>유효기간</small><strong id="detailExpire">-</strong></div><div><small>상품권번호</small><strong><span id="detailGiftCardNumber">-</span> <button type="button" id="copyGiftCardNumber">복사</button></strong></div><div><small>인증번호 · 승인번호</small><strong><span id="detailAuthNumber">-</span> <button type="button" id="copyAuthNumber">복사</button></strong></div></section>
             <button class="use-button" id="useCoupon" type="button">사용 완료로 표시</button>
             <p class="detail-hint">사용 완료 후에도 쿠폰함에서 다시 확인할 수 있어요.</p>
           </div>
@@ -163,18 +157,20 @@
             <div class="scan-preview" id="scanPreview"><div class="scan-line"></div><span>G</span><strong>COUPON IMAGE</strong><small id="ocrStatus">이미지를 분석하고 있어요</small></div>
             <div class="ocr-badge" id="ocrBadge">OCR 분석 준비</div>
             <p>자동으로 찾은 정보가 맞는지 확인해 주세요.</p>
-            <label>브랜드명<input id="couponBrand" autocomplete="organization" placeholder="예: 스타벅스"></label><label>상품명<input id="couponProduct" placeholder="예: 아이스 아메리카노 T"></label>
+            <label>브랜드명<input id="couponBrand" autocomplete="organization" placeholder="예: 스타벅스"></label><label>상품설명<input id="couponDescription" placeholder="예: 모바일 상품권 4만원권"></label>
             <div class="field-row"><label>금액<input id="couponValue" inputmode="numeric" placeholder="5500"></label><label>유효기간<input id="couponExpire" type="date"></label></div>
-            <label>쿠폰 번호<input id="couponNumber" inputmode="numeric" placeholder="숫자 또는 문자"></label>
+            <label>상품권번호<input id="giftCardNumber" autocapitalize="characters" placeholder="숫자 또는 문자"></label>
+            <label>인증번호 · 승인번호<input id="authNumber" autocapitalize="characters" placeholder="별도 번호가 있는 경우 입력"></label>
             <button class="save-button" id="saveCoupon" type="button">쿠폰 저장하기</button>
           </div>
         </section>
 
         <div class="sort-popover" id="sortPopover"><button type="button" data-sort="만료일 순">✓ 만료일 순</button><button type="button" data-sort="금액 순">금액 순</button><button type="button" data-sort="등록일 순">등록일 순</button></div>
-        <div class="toast" id="toast">쿠폰 번호를 복사했어요</div>
+        <div class="toast" id="toast">상품권번호를 복사했어요</div>
       </div>
     </section>
   </main>
+  <script src="coupon-parser.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="app.js"></script>
 </body>

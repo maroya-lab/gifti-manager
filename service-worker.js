@@ -1,9 +1,10 @@
-const CACHE_NAME = 'gifti-manager-v1';
+const CACHE_NAME = 'gifti-manager-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './coupon-parser.js',
   './manifest.webmanifest',
   './icons/app-icon-180.png',
   './icons/app-icon-512.png',
