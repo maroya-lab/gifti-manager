@@ -130,16 +130,28 @@
 
         <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
           <div class="detail-scroll">
-            <header class="detail-header"><button id="detailBack" type="button">‹</button><h2>쿠폰 상세</h2><button id="deleteCoupon" type="button" aria-label="쿠폰 삭제">삭제</button></header>
+            <header class="detail-header"><button id="detailBack" type="button">‹</button><h2>상품권 상세</h2><button id="editCoupon" type="button" aria-label="상품권 정보 수정">수정</button></header>
             <div class="detail-coupon-image" id="detailImage">
-              <div class="detail-brand" id="detailBrandMark">G</div><p id="detailImageBrand">BRAND</p><h3 id="detailImageProduct">쿠폰</h3><div class="fake-barcode">|||| | ||| || |||| | |||</div><small id="detailImageNumber">-</small>
+              <div class="detail-brand" id="detailBrandMark">G</div><p id="detailImageBrand">BRAND</p><h3 id="detailImageProduct">상품권</h3><small id="detailImageNumber">-</small>
             </div>
+            <button class="barcode-card" id="barcodeCard" type="button">
+              <span>상품권 바코드</span><div class="barcode-frame"><svg id="detailBarcode"></svg><p id="barcodeEmpty">상품권번호를 등록하면 바코드가 표시돼요.</p></div><strong id="barcodeNumber">-</strong><small>눌러서 크게 보기</small>
+            </button>
             <section class="detail-highlight"><div><small>쿠폰 금액</small><strong id="detailValue">0원</strong></div><div><small>남은 기간</small><strong class="danger-text" id="detailDday">-</strong></div></section>
             <section class="detail-fields"><div><small>브랜드</small><strong id="detailBrand">-</strong></div><div><small>상품설명</small><strong id="detailDescription">-</strong></div><div><small>유효기간</small><strong id="detailExpire">-</strong></div><div><small>상품권번호</small><strong><span id="detailGiftCardNumber">-</span> <button type="button" id="copyGiftCardNumber">복사</button></strong></div><div><small>인증번호 · 승인번호</small><strong><span id="detailAuthNumber">-</span> <button type="button" id="copyAuthNumber">복사</button></strong></div></section>
             <button class="use-button" id="useCoupon" type="button">사용 완료로 표시</button>
+            <button class="delete-button" id="deleteCoupon" type="button">상품권 삭제</button>
             <p class="detail-hint">사용 완료 후에도 쿠폰함에서 다시 확인할 수 있어요.</p>
           </div>
         </div>
+
+        <section class="barcode-overlay" id="barcodeOverlay" aria-hidden="true">
+          <button class="barcode-close" id="barcodeClose" type="button" aria-label="바코드 닫기">×</button>
+          <p>상품권 바코드</p>
+          <div class="barcode-full-frame"><svg id="fullscreenBarcode"></svg></div>
+          <strong id="fullscreenBarcodeNumber">-</strong>
+          <small>직원에게 이 화면을 보여줘</small>
+        </section>
 
         <div class="sheet-backdrop" id="sheetBackdrop"></div>
         <section class="bottom-sheet" id="addSheet" aria-hidden="true">
@@ -171,6 +183,7 @@
     </section>
   </main>
   <script src="coupon-parser.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="app.js"></script>
 </body>

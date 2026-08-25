@@ -24,6 +24,13 @@ assert.equal(fields.value, 40000);
 assert.equal(fields.giftCardNumber, '1234 5678 9012');
 assert.equal(fields.authNumber, '9876');
 assert.equal(fields.expireDate, '2026-12-31');
+
+const ranged = extractFields('사용기간 2026.01.01 ~ 2027. 02. 28 모바일 상품권 3만원권');
+assert.equal(ranged.expireDate, '2027-02-28');
+assert.equal(ranged.value, 30000);
+
+const koreanRanged = extractFields('유효기간 2026년 3월 1일 부터 2026년 12월 25일까지');
+assert.equal(koreanRanged.expireDate, '2026-12-25');
 assert.equal(isDuplicateCoupon([{ giftCardNumber: '1234-5678', authNumber: 'A 9876' }], '1234 5678', 'a-9876'), true);
 assert.equal(isDuplicateCoupon([{ giftCardNumber: '1234-5678', authNumber: 'A 9876' }], '1234 5678', 'different'), false);
 assert.equal(isDuplicateCoupon([{ giftCardNumber: '1234-5678', authNumber: '' }], '1234 5678', ''), false);

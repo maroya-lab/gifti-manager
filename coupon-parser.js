@@ -73,7 +73,8 @@
     const lines = source.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     const knownBrands = ['스타벅스', '투썸플레이스', '올리브영', '배달의민족', '메가커피', '컴포즈커피', '이디야', 'CU', 'GS25', '신세계', '롯데', '현대백화점'];
     const brand = knownBrands.find(item => compact.toLocaleLowerCase('ko-KR').includes(item.toLocaleLowerCase('ko-KR'))) || '';
-    const date = compact.match(/(20\d{2})[.\/-]\s*(\d{1,2})[.\/-]\s*(\d{1,2})/);
+    const dates = [...compact.matchAll(/(20\d{2})\s*(?:[.\/-]|년)\s*(\d{1,2})\s*(?:[.\/-]|월)\s*(\d{1,2})(?:일)?/g)];
+    const date = dates.at(-1);
     const giftCardNumber = labeledSerial(source, ['상품권', '교환권', '쿠폰', '바코드']);
     const authNumber = labeledSerial(source, ['인증', '승인', 'PIN', '비밀번호']);
     const fallbackNumbers = (source.match(/(?:\d[ -]?){8,24}/g) || []).map(cleanSerial).filter(value => normalizeSerial(value) !== normalizeSerial(authNumber));
