@@ -35,6 +35,11 @@
       <div class="app" id="app">
         <section class="screen active" data-screen="home">
           <div class="scroll-content home-content">
+            <section class="runtime-banner" id="runtimeBanner" hidden>
+              <span class="runtime-icon">⇧</span>
+              <div><strong>Safari는 설치용으로만 사용해 줘</strong><p>Safari와 홈 화면 앱의 데이터는 분리돼. 기존 데이터는 설정에서 백업한 뒤 앱에서 복원할 수 있어.</p></div>
+              <button type="button" id="runtimeBannerAction">설정</button>
+            </section>
             <header class="top-header">
               <div>
                 <p class="date-label">8월 25일 화요일</p>
@@ -99,6 +104,11 @@
           <div class="scroll-content settings-content">
             <header class="page-header"><div><p class="date-label">PREFERENCES</p><h2>설정</h2></div></header>
             <section class="settings-card profile-card"><div class="app-logo">G</div><div><h3>기프티매니저</h3><p>소중한 쿠폰, 잊지 않게</p></div><span>›</span></section>
+            <p class="settings-label">저장 상태</p>
+            <section class="settings-card storage-status-card">
+              <div><span class="storage-dot" id="storageModeDot"></span><div><h3 id="storageModeTitle">저장소 확인 중</h3><p id="storageModeDetail">실행 환경을 확인하고 있어요</p></div></div>
+              <div><span class="setting-symbol blue">⇩</span><div><h3 id="backupStatusTitle">백업 상태 확인 중</h3><p id="backupStatusDetail">마지막 백업을 확인하고 있어요</p></div><b id="backupStatusBadge">확인 중</b></div>
+            </section>
             <p class="settings-label">알림</p>
             <section class="settings-card settings-list">
               <div><span class="setting-symbol red">♧</span><div><h3>만료 알림</h3><p>쿠폰 만료 전에 알려드려요</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
@@ -110,12 +120,12 @@
             <section class="settings-card menu-list"><button type="button" data-nav="coupons" data-filter="used"><span class="setting-symbol green">✓</span><div><h3>사용 완료 쿠폰</h3><p id="usedSettingCount">0개</p></div><b>›</b></button><button type="button" data-nav="coupons" data-filter="expired"><span class="setting-symbol gray">♲</span><div><h3>만료된 쿠폰</h3><p>지난 쿠폰 모아보기</p></div><b>›</b></button></section>
             <p class="settings-label">데이터 보호</p>
             <section class="settings-card menu-list backup-list">
-              <button type="button" id="backupExport"><span class="setting-symbol blue">⇩</span><div><h3>암호화 백업 만들기</h3><p>나의 iPhone/iphone/siri-lab/gift-manager에 저장</p></div><b>›</b></button>
+              <button type="button" id="backupExport"><span class="setting-symbol blue">⇩</span><div><h3>암호화 백업 만들기</h3><p>파일 앱의 iCloud Drive/Gift Manager에 저장</p></div><b>›</b></button>
               <button type="button" id="backupImport"><span class="setting-symbol green">⇧</span><div><h3>백업에서 복원</h3><p>저장해 둔 .giftibackup 파일 선택</p></div><b>›</b></button>
             </section>
             <input id="backupFile" type="file" accept=".giftibackup,application/json" hidden>
-            <p class="backup-warning">Safari 웹사이트 데이터를 삭제하기 전에 반드시 백업 파일을 만들어 주세요.</p>
-            <p class="version">기프티매니저 1.0.0 · PWA</p>
+            <p class="backup-warning" id="backupWarning">웹앱을 삭제하거나 Safari 데이터를 정리하기 전에 반드시 iCloud Drive에 백업해 주세요.</p>
+            <p class="version">기프티매니저 1.1.0 · PWA</p>
           </div>
         </section>
 
